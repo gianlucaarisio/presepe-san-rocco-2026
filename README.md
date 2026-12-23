@@ -160,21 +160,24 @@ This starts the Express server with the production build.
 
 ### Vercel (Recommended)
 
-The app is configured for Vercel deployment with SSR support:
+The app uses a custom Vite + Express SSR serverless function on Vercel. It is
+not using React Router Framework Mode, so the `@vercel/react-router` preset is
+not part of this deployment setup.
 
-1. **Connect your repository** to Vercel
-2. **Configure build settings** (already set in `vercel.json`):
-   - Build Command: `npm run build`
-   - Output Directory: `dist/client`
-   - Install Command: `npm install`
+In Vercel Dashboard → **Project Settings → Build and Deployment**, configure:
 
-3. **Deploy**:
+- Framework Preset: **Other**
+- Build Command: `npm run build`
+- Install Command: `npm ci`
+- Do not override the Output Directory to `dist/client`; Express serves the
+  client build from the SSR function.
 
-   ```bash
-   npx vercel
-   ```
+Set **Node.js Version** to **24.x** under **Project Settings → General** (the
+version in `.nvmrc`).
 
-The `vercel.json` configuration handles serverless function routing and includes the necessary build artifacts.
+The `api/index.js` function handles requests and `vercel.json` routes them to
+that function. The build creates both `dist/client` and `dist/server`, which
+are included in the function deployment.
 
 ### Environment Variables
 
