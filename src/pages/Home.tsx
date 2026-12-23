@@ -58,7 +58,7 @@ const Home: React.FC = () => {
               >
                 <blockquote className="text-xl font-medium italic text-[var(--color-text-primary)] mb-4 relative">
                   <span className="absolute -top-5 -left-2 text-5xl text-[var(--color-accent-end)] opacity-70">
-                    "
+                    &quot;
                   </span>
                   <span className="relative z-10">{block.content}</span>
                 </blockquote>

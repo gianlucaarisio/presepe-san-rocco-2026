@@ -10,5 +10,5 @@ hydrateRoot(
     <BrowserRouter basename="/">
       <App />
     </BrowserRouter>
-  </StrictMode>
+  </StrictMode>,
 );
