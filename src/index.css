@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom base styles ensuring accessibility */
+:root {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  font-weight: 400;
+
+  /* Fallback vars if needed, but we use tailwind classes mostly */
+  --color-bg-primary: #f8fafc;
+  --color-text-primary: #1e293b;
+  --color-accent-start: #e0f2fe;
+  --color-accent-end: #bae6fd;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  @apply bg-bg-primary text-text-primary;
+}
