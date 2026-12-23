@@ -12,7 +12,7 @@ const Layout: React.FC = () => {
           <Outlet />
         </div>
       </main>
-      <AudioPlayer src="/Presepe_2025_audio.m4a" />
+      <AudioPlayer src="/Presepe_2026_audio.m4a" />
     </div>
   );
 };
