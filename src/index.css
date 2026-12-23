@@ -25,3 +25,25 @@ body {
   min-height: 100vh;
   @apply bg-bg-primary text-text-primary;
 }
+
+/* Gentle entrance animation for the Coming Soon page */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.8s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in-up {
+    animation: none;
+  }
+}
