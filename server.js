@@ -34,6 +34,15 @@ if (!isProduction) {
 
 // Serve HTML
 app.use("", async (req, res) => {
+  // Missing static assets (any path with a file extension that the static
+  // middleware did not serve) must 404 as plain text, not fall through to
+  // the HTML shell — otherwise e.g. a script request receives HTML and the
+  // browser fails parsing it as JavaScript.
+  if (/\.[^/]+$/.test(req.path)) {
+    res.status(404).set({ "Content-Type": "text/plain" }).send("Not Found");
+    return;
+  }
+
   try {
     const url = req.originalUrl;
 
@@ -57,11 +66,24 @@ app.use("", async (req, res) => {
       .replace(`<!--app-head-->`, rendered.head ?? "")
       .replace(`<!--app-html-->`, rendered.html ?? "");
 
-    res.status(200).set({ "Content-Type": "text/html" }).send(html);
+    // The app has a single real route ("/"); every other path renders the
+    // NotFound page, which must be a true 404 rather than a soft-404.
+    const status = req.path === "/" ? 200 : 404;
+    res.status(status).set({ "Content-Type": "text/html" }).send(html);
   } catch (e) {
     vite?.ssrFixStacktrace(e);
-    console.log(e.stack);
-    res.status(500).end(e.stack);
+    console.error(e);
+    // Never leak stack traces to clients in production.
+    res
+      .status(500)
+      .set({ "Content-Type": "text/plain" })
+      .send(
+        isProduction
+          ? "Internal Server Error"
+          : e instanceof Error
+            ? (e.stack ?? String(e))
+            : String(e),
+      );
   }
 });
 
