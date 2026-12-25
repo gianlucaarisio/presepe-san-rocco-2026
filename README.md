@@ -3,7 +3,7 @@
 An interactive audio guide web application for the Nativity scene at San Rocco Church. This mobile-first web app provides visitors with a rich multimedia experience, combining beautiful narrative text with an integrated audio guide to explore the story of the Angels in the Nativity.
 
 <p align="center">
-  <img src="./public/San-Rocco-2026-Angelo.webp" alt="Presepe San Rocco 2026" width="300">
+  <img src="./public/San-Rocco-2026.webp" alt="Presepe San Rocco 2026" width="300">
 </p>
 
 ## ✨ Features
@@ -52,7 +52,7 @@ An interactive audio guide web application for the Nativity scene at San Rocco C
 presepe-san-rocco-2026/
 ├── public/                          # Static assets
 │   ├── Presepe_2026_audio.m4a      # Audio guide file (~4MB)
-│   └── San-Rocco-2026-Angelo.webp  # Favicon and OG image
+│   └── San-Rocco-2026.webp  # Favicon and OG image
 ├── src/
 │   ├── components/                  # React components
 │   │   ├── AudioPlayer.tsx         # Sticky audio player component
