@@ -48,10 +48,19 @@ body {
   }
 }
 
-/* Reader paragraph and synchronized active highlight */
+/* Reader paragraph, synchronized highlight and interaction */
+.reader-main {
+  padding-bottom: calc(13rem + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 640px) {
+  .reader-main {
+    padding-bottom: 11rem;
+  }
+}
+
 .reader-paragraph {
   margin-bottom: 1rem;
-  padding: 0.5rem 0.75rem;
   border-radius: 0.75rem;
   font-size: 1.125rem;
   line-height: 1.75;
@@ -60,13 +69,79 @@ body {
     box-shadow 200ms ease;
 }
 
+.reader-paragraph[data-aligned="false"] {
+  padding: 0.5rem 0.75rem;
+}
+
+.reader-paragraph__trigger {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  text-align: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.reader-paragraph[data-aligned="true"]:hover:not([data-active="true"]) {
+  background-color: rgb(224 242 254 / 0.55);
+}
+
 .reader-paragraph[data-active="true"] {
   background-color: var(--color-accent-start);
   box-shadow: inset 3px 0 0 var(--color-accent-end);
 }
 
+.reader-paragraph__trigger:focus-visible {
+  outline: 3px solid #0369a1;
+  outline-offset: 2px;
+}
+
+/* Player dock and controls */
+.player-dock {
+  padding-bottom: calc(0.75rem + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 640px) {
+  .player-dock {
+    padding-bottom: calc(1rem + env(safe-area-inset-bottom));
+  }
+}
+
+.player-range {
+  width: 100%;
+  height: 1.75rem;
+  margin: 0;
+  accent-color: var(--color-text-primary);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.player-range:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.player-button:focus-visible,
+.player-primary:focus-visible,
+.player-follow-button:focus-visible,
+.player-range:focus-visible {
+  outline: 3px solid #0369a1;
+  outline-offset: 2px;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .reader-paragraph {
+  .reader-paragraph,
+  .player-button,
+  .player-primary,
+  .player-follow-button {
     transition: none;
   }
 }

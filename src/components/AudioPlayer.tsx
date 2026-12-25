@@ -50,7 +50,7 @@ const AudioPlayer: React.FC<AudioPlayerProps> = ({ src }) => {
             <button
               onClick={toggle}
               disabled={isLoading}
-              className="w-full flex items-center justify-center py-4 bg-(--color-text-primary) text-white rounded-xl font-bold text-lg active:scale-[0.98] transition-all shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full flex items-center justify-center py-4 cursor-pointer bg-(--color-text-primary) text-white rounded-xl font-bold text-lg active:scale-[0.98] transition-all shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed"
               aria-label={isPlaying ? "Pausa audio" : "Ascolta la guida"}
             >
               {isLoading ? (
