@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "id": "presepe-2026-guida-audio-it-alignment-segment",
+  "trackId": "guida-audio-it",
+  "trackRevision": 1,
+  "contentId": "presepe-san-rocco-2026",
+  "contentRevision": 1,
+  "granularity": "segment",
+  "items": [
+    {
+      "id": "al-seg-001",
+      "paragraphId": "p-intro-01",
+      "startMs": 0,
+      "endMs": 15100
+    },
+    {
+      "id": "al-seg-002",
+      "paragraphId": "p-intro-02",
+      "startMs": 15100,
+      "endMs": 28700
+    },
+    {
+      "id": "al-seg-003",
+      "paragraphId": "p-intro-03",
+      "startMs": 28700,
+      "endMs": 35400
+    },
+    {
+      "id": "al-seg-004",
+      "paragraphId": "p-percorso-01",
+      "startMs": 35400,
+      "endMs": 50300
+    },
+    {
+      "id": "al-seg-005",
+      "paragraphId": "p-percorso-02",
+      "startMs": 50300,
+      "endMs": 57400
+    },
+    {
+      "id": "al-seg-006",
+      "paragraphId": "p-via-01",
+      "startMs": 57400,
+      "endMs": 69900
+    },
+    {
+      "id": "al-seg-007",
+      "paragraphId": "p-via-02",
+      "startMs": 69900,
+      "endMs": 81400
+    },
+    {
+      "id": "al-seg-008",
+      "paragraphId": "p-via-03",
+      "startMs": 81800,
+      "endMs": 92300
+    },
+    {
+      "id": "al-seg-009",
+      "paragraphId": "p-via-04",
+      "startMs": 92700,
+      "endMs": 111100
+    },
+    {
+      "id": "al-seg-010",
+      "paragraphId": "p-verita-01",
+      "startMs": 111100,
+      "endMs": 117700
+    },
+    {
+      "id": "al-seg-011",
+      "paragraphId": "p-verita-02",
+      "startMs": 117700,
+      "endMs": 129100
+    },
+    {
+      "id": "al-seg-012",
+      "paragraphId": "p-verita-03",
+      "startMs": 129100,
+      "endMs": 140200
+    },
+    {
+      "id": "al-seg-013",
+      "paragraphId": "p-verita-04",
+      "startMs": 140200,
+      "endMs": 157500
+    },
+    {
+      "id": "al-seg-014",
+      "paragraphId": "p-vita-01",
+      "startMs": 157500,
+      "endMs": 162600
+    },
+    {
+      "id": "al-seg-015",
+      "paragraphId": "p-vita-02",
+      "startMs": 162600,
+      "endMs": 173800
+    },
+    {
+      "id": "al-seg-016",
+      "paragraphId": "p-vita-03",
+      "startMs": 174300,
+      "endMs": 179900
+    },
+    {
+      "id": "al-seg-017",
+      "paragraphId": "p-vangelo-01",
+      "startMs": 179900,
+      "endMs": 202100
+    },
+    {
+      "id": "al-seg-018",
+      "paragraphId": "p-vangelo-02",
+      "startMs": 202100,
+      "endMs": 207500
+    },
+    {
+      "id": "al-seg-019",
+      "paragraphId": "p-vangelo-03",
+      "startMs": 207500,
+      "endMs": 212700
+    },
+    {
+      "id": "al-seg-020",
+      "paragraphId": "p-vangelo-04",
+      "startMs": 212700,
+      "endMs": 223200
+    },
+    {
+      "id": "al-seg-021",
+      "paragraphId": "p-pratica-via-01",
+      "startMs": 223200,
+      "endMs": 230100
+    },
+    {
+      "id": "al-seg-022",
+      "paragraphId": "p-pratica-via-02",
+      "startMs": 230100,
+      "endMs": 241000
+    },
+    {
+      "id": "al-seg-023",
+      "paragraphId": "p-pratica-via-03",
+      "startMs": 241000,
+      "endMs": 253900
+    },
+    {
+      "id": "al-seg-024",
+      "paragraphId": "p-pratica-via-04",
+      "startMs": 253900,
+      "endMs": 265000
+    },
+    {
+      "id": "al-seg-025",
+      "paragraphId": "p-pratica-verita-01",
+      "startMs": 265000,
+      "endMs": 272200
+    },
+    {
+      "id": "al-seg-026",
+      "paragraphId": "p-pratica-verita-02",
+      "startMs": 272200,
+      "endMs": 284000
+    },
+    {
+      "id": "al-seg-027",
+      "paragraphId": "p-pratica-verita-03",
+      "startMs": 284400,
+      "endMs": 307800
+    },
+    {
+      "id": "al-seg-028",
+      "paragraphId": "p-pratica-vita-01",
+      "startMs": 307800,
+      "endMs": 314600
+    },
+    {
+      "id": "al-seg-029",
+      "paragraphId": "p-pratica-vita-02",
+      "startMs": 314600,
+      "endMs": 333300
+    },
+    {
+      "id": "al-seg-030",
+      "paragraphId": "p-pratica-vita-03",
+      "startMs": 333300,
+      "endMs": 345400
+    },
+    {
+      "id": "al-seg-031",
+      "paragraphId": "p-pratica-vita-04",
+      "startMs": 345400,
+      "endMs": 352400
+    },
+    {
+      "id": "al-seg-032",
+      "paragraphId": "p-pratica-vita-05",
+      "startMs": 352400,
+      "endMs": 368100
+    }
+  ]
+}
