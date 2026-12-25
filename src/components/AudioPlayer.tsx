@@ -38,7 +38,7 @@ const AudioPlayer: React.FC<AudioPlayerProps> = ({ src }) => {
               </span>
               <div className="flex-1 mx-3 h-1 bg-gray-200 rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-[var(--color-text-primary)] transition-all duration-300 ease-linear"
+                  className="h-full bg-(--color-text-primary) transition-all duration-300 ease-linear"
                   style={{ width: `${progress}%` }}
                 />
               </div>
@@ -50,7 +50,7 @@ const AudioPlayer: React.FC<AudioPlayerProps> = ({ src }) => {
             <button
               onClick={toggle}
               disabled={isLoading}
-              className="w-full flex items-center justify-center py-4 bg-[var(--color-text-primary)] text-white rounded-xl font-bold text-lg active:scale-[0.98] transition-all shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full flex items-center justify-center py-4 bg-(--color-text-primary) text-white rounded-xl font-bold text-lg active:scale-[0.98] transition-all shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed"
               aria-label={isPlaying ? "Pausa audio" : "Ascolta la guida"}
             >
               {isLoading ? (

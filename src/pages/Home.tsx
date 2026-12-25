@@ -9,12 +9,12 @@ const Home: React.FC = () => {
           case "main-title":
             return (
               <header key={index} className="mb-10 text-center animate-fade-in">
-                <h1 className="text-4xl font-bold text-[var(--color-text-primary)] mb-3 tracking-tight leading-tight">
+                <h1 className="text-4xl font-bold text-(--color-text-primary) mb-3 tracking-tight leading-tight">
                   {block.content}
                   <br />
                   {block.subContent}
                 </h1>
-                <div className="w-16 h-2 bg-[var(--color-accent-end)] mx-auto rounded-full" />
+                <div className="w-16 h-2 bg-(--color-accent-end) mx-auto rounded-full" />
               </header>
             );
 
@@ -22,7 +22,7 @@ const Home: React.FC = () => {
             return (
               <p
                 key={index}
-                className="text-xl font-medium leading-relaxed text-[var(--color-text-primary)] mb-8"
+                className="text-xl font-medium leading-relaxed text-(--color-text-primary) mb-8"
               >
                 {block.content}
               </p>
@@ -31,10 +31,10 @@ const Home: React.FC = () => {
           case "chapter":
             return (
               <section key={index} className="mb-10">
-                <h2 className="text-2xl font-semibold text-[var(--color-text-primary)] mb-3 relative pl-4 border-l-4 border-[var(--color-accent-end)]">
+                <h2 className="text-2xl font-semibold text-(--color-text-primary) mb-3 relative pl-4 border-l-4 border-(--color-accent-end)">
                   {block.title || ""}
                 </h2>
-                <p className="text-xl font-medium leading-relaxed text-[var(--color-text-primary)]">
+                <p className="text-xl font-medium leading-relaxed text-(--color-text-primary)">
                   {block.content}
                 </p>
               </section>
@@ -44,7 +44,7 @@ const Home: React.FC = () => {
             return (
               <p
                 key={index}
-                className="text-xl font-medium leading-relaxed text-[var(--color-text-primary)] mb-8 italic"
+                className="text-xl font-medium leading-relaxed text-(--color-text-primary) mb-8 italic"
               >
                 {block.content}
               </p>
@@ -54,10 +54,10 @@ const Home: React.FC = () => {
             return (
               <figure
                 key={index}
-                className="mb-10 p-6 bg-white/60 rounded-xl shadow-sm border border-[var(--color-accent-start)]"
+                className="mb-10 p-6 bg-white/60 rounded-xl shadow-sm border border-(--color-accent-start)"
               >
-                <blockquote className="text-xl font-medium italic text-[var(--color-text-primary)] mb-4 relative">
-                  <span className="absolute -top-5 -left-2 text-5xl text-[var(--color-accent-end)] opacity-70">
+                <blockquote className="text-xl font-medium italic text-(--color-text-primary) mb-4 relative">
+                  <span className="absolute -top-5 -left-2 text-5xl text-(--color-accent-end) opacity-70">
                     &quot;
                   </span>
                   <span className="relative z-10">{block.content}</span>
@@ -74,12 +74,12 @@ const Home: React.FC = () => {
             return (
               <div
                 key={index}
-                className="mb-12 text-center py-8 px-6 bg-gradient-to-b from-[var(--color-accent-start)]/30 to-transparent rounded-2xl mx-2"
+                className="mb-12 text-center py-8 px-6 bg-linear-to-b from-(--color-accent-start)/30 to-transparent rounded-2xl mx-2"
               >
                 <h3 className="text-base uppercase tracking-widest opacity-60 mb-4 font-bold">
                   Preghiera
                 </h3>
-                <p className="whitespace-pre-line text-2xl font-medium font-serif leading-loose text-[var(--color-text-primary)]">
+                <p className="whitespace-pre-line text-2xl font-medium font-serif leading-loose text-(--color-text-primary)">
                   {block.content}
                 </p>
               </div>
@@ -89,9 +89,9 @@ const Home: React.FC = () => {
             return (
               <section
                 key={index}
-                className="mb-12 p-6 bg-[var(--color-bg-primary)] text-[var(--color-text-primary)] border border-[var(--color-text-primary)]/80 rounded-xl shadow-lg"
+                className="mb-12 p-6 bg-(--color-bg-primary) text-(--color-text-primary) border border-(--color-text-primary)/80 rounded-xl shadow-lg"
               >
-                <h3 className="text-2xl font-bold mb-4 border-b border-[var(--color-text-primary)]/80 pb-2">
+                <h3 className="text-2xl font-bold mb-4 border-b border-(--color-text-primary)/80 pb-2">
                   {block.title || "Riflessione"}
                 </h3>
                 <p className="text-xl leading-relaxed whitespace-pre-line font-medium opacity-95">
@@ -104,12 +104,12 @@ const Home: React.FC = () => {
             return (
               <footer
                 key={index}
-                className="mt-12 text-center p-8 bg-[var(--color-bg-primary)] text-[var(--color-text-primary)] border border-[var(--color-text-primary)]/80 rounded-2xl shadow-lg"
+                className="mt-12 text-center p-8 bg-(--color-bg-primary) text-(--color-text-primary) border border-(--color-text-primary)/80 rounded-2xl shadow-lg"
               >
                 <div key="icon" className="text-4xl mb-3">
                   🎁
                 </div>
-                <p className="text-xl font-medium text-[var(--color-text-primary)]">
+                <p className="text-xl font-medium text-(--color-text-primary)">
                   {block.content}
                 </p>
               </footer>
