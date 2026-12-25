@@ -78,6 +78,14 @@ describe("resolveActiveParagraphId", () => {
     assert.equal(resolveActiveParagraphId(items, 368_100), null);
   });
 
+  it("never activates malformed intervals", () => {
+    const degenerate = [item("z1", "p-z", 1000, 1000)];
+    assert.equal(resolveActiveParagraphId(degenerate, 1000), null);
+    const inverted = [item("z2", "p-z", 1000, 500)];
+    assert.equal(resolveActiveParagraphId(inverted, 750), null);
+    assert.equal(resolveActiveParagraphId(inverted, 1200), null);
+  });
+
   it("supports a single-item alignment", () => {
     const single = [item("s1", "p-only", 0, 1000)];
     assert.equal(resolveActiveParagraphId(single, 0), "p-only");

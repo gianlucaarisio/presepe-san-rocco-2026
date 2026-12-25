@@ -6,6 +6,7 @@ import type { ReaderExperience } from "../content";
 import type { Block, Paragraph } from "../data-model";
 import { resolveActiveParagraphId } from "../reader/activeParagraph";
 import {
+  buildParagraphStartTimes,
   getAlignedParagraphs,
   getParagraphNavigation,
   type AlignedParagraphTarget,
@@ -104,13 +105,10 @@ export default function Reader({ experience }: ReaderProps) {
     [alignmentItems],
   );
 
-  const paragraphStartTimes = useMemo(() => {
-    const starts = new Map<string, number>();
-    for (const target of alignedParagraphs) {
-      starts.set(target.paragraphId, target.startMs);
-    }
-    return starts;
-  }, [alignedParagraphs]);
+  const paragraphStartTimes = useMemo(
+    () => buildParagraphStartTimes(alignmentItems),
+    [alignmentItems],
+  );
 
   const navigation = useMemo(
     () =>
@@ -175,15 +173,15 @@ export default function Reader({ experience }: ReaderProps) {
       <main className="reader-main mx-auto max-w-2xl px-6 pt-10">
         <article>
           <p id="reader-instructions" className="sr-only">
-            Per ascoltare dal punto desiderato, tocca un paragrafo o premi Invio
-            quando è selezionato.
+            Per spostare l&apos;audio all&apos;inizio di un paragrafo, tocca il
+            paragrafo oppure selezionalo e premi Invio o Spazio.
           </p>
           <header className="mb-10 text-center">
             <h1 className="text-3xl leading-tight font-bold tracking-tight text-balance sm:text-4xl">
               {mainTitle}
             </h1>
             {subtitle && (
-              <p className="mt-3 text-sm font-semibold tracking-widest uppercase opacity-60">
+              <p className="mt-3 text-sm font-semibold tracking-widest uppercase opacity-80">
                 {subtitle}
               </p>
             )}

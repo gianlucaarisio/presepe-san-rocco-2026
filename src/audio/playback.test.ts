@@ -371,4 +371,71 @@ describe("PlaybackController", () => {
     assert.equal(called, 0);
     assert.equal(audio.src, "");
   });
+
+  it("clears a play_blocked error when playback actually starts", async () => {
+    const { audio, controller } = setup();
+    audio.playImpl = () => rejected("NotAllowedError");
+    await controller.play();
+    assert.equal(controller.getSnapshot().error?.code, "play_blocked");
+
+    // External/native "playing" (e.g. OS media controls) supersedes it.
+    audio.paused = false;
+    audio.emit("playing");
+    const state = controller.getSnapshot();
+    assert.equal(state.status, "playing");
+    assert.equal(state.error, null);
+  });
+
+  it("does not seek after a fatal media error or with no sources", () => {
+    const { audio, controller } = setup();
+    audio.duration = 10;
+    audio.emit("loadedmetadata");
+    audio.currentTime = 5;
+    audio.emit("timeupdate");
+    assert.equal(controller.getSnapshot().currentTimeMs, 5000);
+
+    // Single source fails -> fatal media error; seeking must be ignored so
+    // paragraph clicks cannot move a position the slider cannot move.
+    audio.emit("error");
+    assert.equal(controller.getSnapshot().status, "error");
+    assert.equal(controller.getSnapshot().error?.code, "media");
+    controller.seekTo(8000);
+    assert.equal(controller.getSnapshot().currentTimeMs, 5000);
+    assert.equal(audio.currentTime, 5);
+
+    const empty = setup([]);
+    empty.controller.seekTo(1000);
+    assert.equal(empty.controller.getSnapshot().currentTimeMs, 0);
+    assert.equal(empty.controller.getSnapshot().error?.code, "no_sources");
+  });
+
+  it("keeps no_sources when a stale error arrives after setSources([])", () => {
+    const { audio, controller } = setup();
+    controller.setSources([]);
+    assert.equal(controller.getSnapshot().error?.code, "no_sources");
+
+    // Unloading the element can still fire "error" asynchronously; it must
+    // not downgrade the state to a media failure.
+    audio.emit("error");
+    let state = controller.getSnapshot();
+    assert.equal(state.status, "error");
+    assert.equal(state.error?.code, "no_sources");
+    assert.equal(state.sourceIndex, 0);
+
+    // Recovering with real sources still works afterwards.
+    controller.setSources([m4a("/recovered.m4a")]);
+    state = controller.getSnapshot();
+    assert.equal(state.status, "loading");
+    assert.equal(state.error, null);
+    assert.equal(audio.src, "/recovered.m4a");
+  });
+
+  it("is idempotent on dispose", () => {
+    const { audio, controller } = setup();
+    controller.dispose();
+    const snapshot = controller.getSnapshot();
+    controller.dispose();
+    assert.equal(controller.getSnapshot(), snapshot);
+    assert.equal(audio.src, "");
+  });
 });

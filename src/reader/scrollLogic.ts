@@ -140,8 +140,23 @@ const MANUAL_SCROLL_KEYS = new Set([
   "End",
 ]);
 
-const INTERACTIVE_SELECTOR =
-  'button, a[href], input, select, textarea, summary, [contenteditable="true"], [role="button"], [role="slider"], [role="link"], [role="textbox"], [role="range"]';
+/**
+ * Controls that consume scroll-related keys for their own editing/adjusting
+ * (e.g. arrows change a slider's value, move a text caret): keys aimed at
+ * them are never page-scroll intent.
+ */
+const FORM_CONTROL_SELECTOR =
+  'input, select, textarea, [contenteditable="true"], [role="slider"], [role="textbox"], [role="range"]';
+
+/**
+ * Activatable controls: only Space is consumed by them (it activates the
+ * control instead of scrolling). Other scroll keys (arrows, PageUp/PageDown,
+ * Home, End) pressed while e.g. a paragraph button is focused still scroll
+ * the page by default, so they DO count as manual reading scroll — otherwise
+ * auto-scroll would fight a keyboard reader who tabbed to a paragraph.
+ */
+const ACTIVATABLE_SELECTOR =
+  'button, a[href], summary, [role="button"], [role="link"]';
 
 export interface KeyModifiers {
   ctrlKey?: boolean;
@@ -163,9 +178,12 @@ function hasClosest(target: unknown): target is ClosestLike {
 }
 
 /**
- * Keyboard-driven page scroll intent. Keys pressed on interactive controls
- * (buttons, inputs, sliders...) are ignored so e.g. Space on the play button
- * or arrows on the seek slider never count as manual reading scroll.
+ * Keyboard-driven page scroll intent. Keys pressed on form controls/sliders
+ * are ignored (arrows adjust them), and Space on an activatable control is
+ * ignored (it activates the control instead of scrolling), so e.g. Space on
+ * the play button or arrows on the seek slider never count as manual reading
+ * scroll. Scroll keys on other activatable controls (paragraph buttons,
+ * play/mute) DO count: the browser scrolls the page for them by default.
  */
 export function isManualScrollKey(
   key: string,
@@ -174,8 +192,14 @@ export function isManualScrollKey(
 ): boolean {
   if (modifiers.ctrlKey || modifiers.metaKey || modifiers.altKey) return false;
   if (!MANUAL_SCROLL_KEYS.has(key)) return false;
-  if (hasClosest(target) && target.closest(INTERACTIVE_SELECTOR) !== null) {
-    return false;
+  if (hasClosest(target)) {
+    if (target.closest(FORM_CONTROL_SELECTOR) !== null) return false;
+    if (
+      (key === " " || key === "Spacebar") &&
+      target.closest(ACTIVATABLE_SELECTOR) !== null
+    ) {
+      return false;
+    }
   }
   return true;
 }

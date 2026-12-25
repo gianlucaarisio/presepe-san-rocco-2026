@@ -193,10 +193,32 @@ describe("isManualScrollKey", () => {
     );
   });
 
-  it("ignores keys aimed at buttons and sliders", () => {
+  it("ignores Space on buttons but treats other scroll keys there as manual scroll", () => {
+    // Space activates a focused button instead of scrolling.
     assert.equal(isManualScrollKey(" ", buttonLike), false);
-    assert.equal(isManualScrollKey("ArrowDown", buttonLike), false);
+    assert.equal(isManualScrollKey("Spacebar", buttonLike), false);
+    // Arrows/Page keys on a focused (paragraph/player) button still scroll
+    // the page by default: they are manual reading scroll, otherwise
+    // auto-scroll would fight a keyboard reader focused on a paragraph.
+    assert.equal(isManualScrollKey("ArrowDown", buttonLike), true);
+    assert.equal(isManualScrollKey("ArrowUp", buttonLike), true);
+    assert.equal(isManualScrollKey("PageDown", buttonLike), true);
+    assert.equal(isManualScrollKey("PageUp", buttonLike), true);
+    assert.equal(isManualScrollKey("Home", buttonLike), true);
+    assert.equal(isManualScrollKey("End", buttonLike), true);
+  });
+
+  it("ignores keys aimed at sliders and other form controls", () => {
     assert.equal(isManualScrollKey("ArrowLeft", sliderLike), false);
+    assert.equal(isManualScrollKey("ArrowDown", sliderLike), false);
     assert.equal(isManualScrollKey("Home", sliderLike), false);
+    assert.equal(isManualScrollKey("PageDown", sliderLike), false);
+    assert.equal(isManualScrollKey(" ", sliderLike), false);
+  });
+
+  it("keeps a safe reading band for unusable viewport heights", () => {
+    assert.deepEqual(computeReadingBounds(Number.NaN), { top: 0, bottom: 0 });
+    assert.deepEqual(computeReadingBounds(-50), { top: 0, bottom: 0 });
+    assert.deepEqual(computeReadingBounds(Infinity), { top: 0, bottom: 0 });
   });
 });

@@ -163,7 +163,10 @@ export function useAutoScroll({
       markManualScroll();
     };
     const onKeyDown = (event: KeyboardEvent) => {
-      if (isInsidePlayer(event.target)) return;
+      // No player blanket-exclusion here: isManualScrollKey already ignores
+      // keys consumed by the seek slider / Space on player buttons, while
+      // PageUp/PageDown/arrows aimed at player buttons scroll the page and
+      // must suspend following like any other manual scroll.
       if (!isManualScrollKey(event.key, event.target, event)) return;
       markManualScroll();
     };

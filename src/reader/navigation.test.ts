@@ -110,6 +110,19 @@ describe("getParagraphNavigation", () => {
     });
   });
 
+  it("treats a target starting exactly at the position as already reached", () => {
+    // At exactly p-2's start with nothing reported active, p-2 is the most
+    // recent target (previous), never skipped as "next".
+    assert.deepEqual(getParagraphNavigation(targets, null, 1000), {
+      previous: targets[1],
+      next: targets[2],
+    });
+    assert.deepEqual(getParagraphNavigation(targets, null, 0), {
+      previous: targets[0],
+      next: targets[1],
+    });
+  });
+
   it("is empty without alignment or with unusable positions", () => {
     assert.deepEqual(getParagraphNavigation([], null, 1000), {
       previous: null,

@@ -60,6 +60,7 @@ body {
 }
 
 .reader-paragraph {
+  font-weight: 500;
   margin-bottom: 1rem;
   border-radius: 0.75rem;
   font-size: 1.125rem;
@@ -143,5 +144,11 @@ body {
   .player-primary,
   .player-follow-button {
     transition: none;
+  }
+
+  /* Tailwind's active:scale-* would otherwise still snap-transform. */
+  .player-button:active,
+  .player-primary:active {
+    transform: none;
   }
 }

@@ -108,9 +108,12 @@ export function getParagraphNavigation(
   let previous: AlignedParagraphTarget | null = null;
   let next: AlignedParagraphTarget | null = null;
   for (const target of targets) {
-    if (target.startMs < timeMs) {
+    // Inclusive: a target starting exactly at the position counts as the
+    // most recent one (mirrors the active-interval start semantics), so it
+    // is never skipped as "next" when no paragraph is reported active.
+    if (target.startMs <= timeMs) {
       previous = target;
-    } else if (target.startMs > timeMs) {
+    } else {
       next = target;
       break;
     }

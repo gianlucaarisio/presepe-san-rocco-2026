@@ -181,6 +181,11 @@ export class PlaybackController {
   /** Seek to an absolute position in milliseconds (clamped to [0, duration]). */
   seekTo = (timeMs: number): void => {
     if (this.#disposed || !Number.isFinite(timeMs)) return;
+    // A fatal load/play failure (status "error") is not seekable, mirroring
+    // play(): the slider is disabled in that state, so paragraph clicks must
+    // not move the position either. Recoverable play_blocked keeps the
+    // "paused" status and stays seekable.
+    if (this.#state.status === "error") return;
     const max =
       this.#state.durationMs !== null ? this.#state.durationMs : Infinity;
     const target = clamp(Math.round(timeMs), 0, max);
@@ -362,7 +367,8 @@ export class PlaybackController {
 
   #onPlaying = (): void => {
     if (this.#disposed) return;
-    this.#update({ status: "playing" });
+    // Actually playing supersedes any earlier blocked/failure message.
+    this.#update({ status: "playing", error: null });
   };
 
   #onWaiting = (): void => {
@@ -403,6 +409,14 @@ export class PlaybackController {
 
   #onError = (): void => {
     if (this.#disposed) return;
+    // Stale error events: after setSources([]) the element is unloaded and
+    // may still fire "error"; that must not overwrite the no_sources state.
+    // Likewise, repeated error events after the last source already failed
+    // must not churn listeners with an identical media failure.
+    if (this.#sources.length === 0) return;
+    if (this.#state.status === "error" && this.#state.error?.code === "media") {
+      return;
+    }
     const nextIndex = this.#state.sourceIndex + 1;
     if (nextIndex < this.#sources.length) {
       this.#loadSource(nextIndex);

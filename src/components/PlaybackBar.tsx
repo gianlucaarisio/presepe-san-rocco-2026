@@ -150,7 +150,11 @@ function IconButton({
  * Player dock for the shared audio controller. It reads the single playback
  * snapshot via `usePlayback` and exposes transport, seek, paragraph stepping,
  * mute and the auto-scroll resume control. All state comes from the shared
- * controller; only the transient slider-drag flag is local.
+ * controller; only the transient slider-drag flag is local. The primary
+ * button deliberately has no `aria-label`: its visible text ("Ascolta",
+ * "Pausa", ...) is the accessible name, so speech-input users can activate it
+ * by saying the label they see (WCAG Label in Name), framed by the labelled
+ * player section.
  */
 export function PlaybackBar({
   navigation,
@@ -253,7 +257,7 @@ export function PlaybackBar({
           </p>
         )}
 
-        {autoScrollSuspended && (
+        {autoScrollSuspended && !isFatalError && (
           <div
             role="status"
             aria-live="polite"
@@ -281,7 +285,17 @@ export function PlaybackBar({
             step={1000}
             value={sliderValue}
             onChange={handleSeekChange}
-            onPointerDown={startScrub}
+            onPointerDown={(event) => {
+              // Capture the pointer so pointerup/lostpointercapture always
+              // reach this input even if released off the slider; otherwise
+              // the scrubbing flag could stick and block auto-scroll.
+              try {
+                event.currentTarget.setPointerCapture(event.pointerId);
+              } catch {
+                // Synthetic/stale pointer: lostpointercapture/blur still end it.
+              }
+              startScrub();
+            }}
             onPointerUp={endScrub}
             onPointerCancel={endScrub}
             onLostPointerCapture={endScrub}
@@ -299,7 +313,7 @@ export function PlaybackBar({
             aria-label="Posizione dell'audio"
             aria-valuetext={
               durationMs !== null
-                ? `${formatTime(currentTimeMs)} di ${formatTime(durationMs)}`
+                ? `${formatTime(sliderValue)} di ${formatTime(durationMs)}`
                 : "Durata non disponibile"
             }
             className="player-range min-w-0 flex-1"
@@ -322,11 +336,6 @@ export function PlaybackBar({
             type="button"
             onClick={handleToggle}
             disabled={isFatalError}
-            aria-label={
-              isPlaying
-                ? "Metti in pausa la guida audio"
-                : "Riproduci la guida audio"
-            }
             className="player-primary inline-flex min-h-11 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-xl bg-(--color-text-primary) px-3 py-2 text-sm leading-tight font-bold text-white shadow-lg cursor-pointer transition-all hover:bg-slate-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 sm:px-4 sm:text-base"
           >
             {isPlaying ? <PauseIcon /> : <PlayIcon />}
