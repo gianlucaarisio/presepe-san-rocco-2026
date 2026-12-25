@@ -10,8 +10,8 @@
   /* Fallback vars if needed, but we use tailwind classes mostly */
   --color-bg-primary: #f8fafc;
   --color-text-primary: #1e293b;
-  --color-accent-start: #e0f2fe;
-  --color-accent-end: #bae6fd;
+  --color-accent-start: #d1fae5;
+  --color-accent-end: #a7f3d0;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -92,7 +92,7 @@ body {
 }
 
 .reader-paragraph[data-aligned="true"]:hover:not([data-active="true"]) {
-  background-color: rgb(224 242 254 / 0.55);
+  background-color: rgb(209 250 229 / 0.55);
 }
 
 .reader-paragraph[data-active="true"] {
@@ -101,7 +101,7 @@ body {
 }
 
 .reader-paragraph__trigger:focus-visible {
-  outline: 3px solid #0369a1;
+  outline: 3px solid #047857;
   outline-offset: 2px;
 }
 
@@ -134,7 +134,7 @@ body {
 .player-primary:focus-visible,
 .player-follow-button:focus-visible,
 .player-range:focus-visible {
-  outline: 3px solid #0369a1;
+  outline: 3px solid #047857;
   outline-offset: 2px;
 }
 

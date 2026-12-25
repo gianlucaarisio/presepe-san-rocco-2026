@@ -6,8 +6,8 @@ export default {
       colors: {
         "bg-primary": "#F8FAFC",
         "text-primary": "#1E293B",
-        "accent-start": "#E0F2FE",
-        "accent-end": "#BAE6FD",
+        "accent-start": "#D1FAE5",
+        "accent-end": "#A7F3D0",
       },
     },
   },
