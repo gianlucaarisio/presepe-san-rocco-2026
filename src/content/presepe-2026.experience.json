@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "presepe-san-rocco-2026",
+  "title": "Presepe di San Rocchetto – Natale 2026",
+  "locale": "it",
+  "content": {
+    "documentId": "presepe-san-rocco-2026",
+    "revision": 1
+  },
+  "audioTracks": [
+    {
+      "id": "guida-audio-it",
+      "revision": 1,
+      "locale": "it",
+      "sources": [
+        {
+          "src": "/Presepe_2026_audio.m4a",
+          "format": "m4a",
+          "mimeType": "audio/mp4"
+        }
+      ]
+    }
+  ],
+  "defaultAudioTrackId": "guida-audio-it"
+}

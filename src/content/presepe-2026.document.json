@@ -1,0 +1,447 @@
+{
+  "schemaVersion": 1,
+  "id": "presepe-san-rocco-2026",
+  "revision": 1,
+  "title": "Presepe di San Rocchetto – Natale 2026",
+  "locale": "it",
+  "sections": [
+    {
+      "id": "introduzione",
+      "heading": "Io sono la via, la verità e la vita",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "id": "b-intro-01",
+          "paragraph": {
+            "id": "p-intro-01",
+            "runs": [
+              {
+                "text": "Il presepe di San Rocchetto 2026 ci invita a riflettere sul messaggio evangelico di Gesù: «Io sono la via, la verità e la vita» (Gv 14,6)."
+              }
+            ]
+          }
+        },
+        {
+          "type": "paragraph",
+          "id": "b-intro-02",
+          "paragraph": {
+            "id": "p-intro-02",
+            "runs": [
+              {
+                "text": "Quest'opera non si limita a raccontare un evento storico di duemila anni fa, ma si propone come un’icona vivente del mistero dell’Incarnazione:"
+              }
+            ]
+          }
+        },
+        {
+          "type": "paragraph",
+          "id": "b-intro-03",
+          "paragraph": {
+            "id": "p-intro-03",
+            "runs": [
+              {
+                "text": "Dio che si fa cammino per l’uomo: la Via,\nluce che rivela il volto del Padre: la Verità,\nsorgente di vita nuova: la Vita."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "percorso-dal-buio-alla-luce",
+      "heading": "Il percorso nel presepe: dal buio alla luce",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "id": "b-percorso-01",
+          "paragraph": {
+            "id": "p-percorso-01",
+            "runs": [
+              {
+                "text": "L’intero allestimento è concepito come un cammino che conduce dal buio alla luce, dal deserto alla vita."
+              }
+            ]
+          }
+        },
+        {
+          "type": "paragraph",
+          "id": "b-percorso-02",
+          "paragraph": {
+            "id": "p-percorso-02",
+            "runs": [
+              {
+                "text": "Il visitatore è invitato idealmente a entrare nella scena e a seguire tre grandi segni visivi:"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "la-via",
+      "heading": "La Via: il sentiero della ricerca",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "id": "b-via-01",
+          "paragraph": {
+            "id": "p-via-01",
+            "runs": [
+              {
+                "text": "Il percorso inizia dal punto più lontano e attraversa l’intero presepe attraverso un sentiero fatto di sassi, tortuoso, interrotto da rocce, curve e salite ripide."
+              }
+            ]
+          }
+        },
+        {
+          "type": "paragraph",
+          "id": "b-via-02",
+          "paragraph": {
+            "id": "p-via-02",
+            "runs": [
+              {
+                "text": "Non è una strada comoda: rappresenta il cammino fisico e spirituale dell’uomo e le fatiche dell’esistenza. Lungo la via si incontrano rovine, che simboleggiano le divisioni sociali e politiche del nostro tempo."
+              }
+            ]
+          }
+        },
+        {
+          "type": "paragraph",
+          "id": "b-via-03",
+          "paragraph": {
+            "id": "p-via-03",
+            "runs": [
+              {
+                "text": "Non mancano figure che, anziché guardare la Stella, procedono ripiegate su sé stesse in direzione opposta, a ricordarci come l’egoismo moderno possa renderci viandanti senza meta, incapaci di fare comunità."
+              }
+            ]
+          }
+        },
+        {
+          "type": "paragraph",
+          "id": "b-via-04",
+          "paragraph": {
+            "id": "p-via-04",
+            "runs": [
+              {
+                "text": "La scenografia diventa così un ponte tra il Vangelo e la cronaca di oggi, invitandoci a confrontarci con le ferite della società contemporanea: l’attaccamento ai beni materiali, le divisioni, le guerre e le ferite inferte al creato."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "la-verita",
+      "heading": "La Verità: la luce della grotta",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "id": "b-verita-01",
+          "paragraph": {
+            "id": "p-verita-01",
+            "runs": [
+              {
+                "text": "Al termine del sentiero si apre la grotta, cuore luminoso dell’intero presepe."
+              }
+            ]
+          }
+        },
+        {
+          "type": "paragraph",
+          "id": "b-verita-02",
+          "paragraph": {
+            "id": "p-verita-02",
+            "runs": [
+              {
+                "text": "Qui la luce non proviene da fonti esterne, ma si irradia direttamente dal Bambino Gesù, avvolto in fasce e adagiato in una mangiatoia su un panno bianco che richiama già la vittoria della Pasqua."
+              }
+            ]
+          }
+        },
+        {
+          "type": "paragraph",
+          "id": "b-verita-03",
+          "paragraph": {
+            "id": "p-verita-03",
+            "runs": [
+              {
+                "text": "Il contrasto tra il buio esterno e la luce della grotta, tra il deserto e le rovine – simbolo delle false certezze umane che crollano – manifesta la Verità che dissipa le tenebre."
+              }
+            ]
+          }
+        },
+        {
+          "type": "paragraph",
+          "id": "b-verita-04",
+          "paragraph": {
+            "id": "p-verita-04",
+            "runs": [
+              {
+                "text": "La grotta è collocata in un luogo di passaggio simbolico: un velo, il cielo stellato e le rocce la separano dal resto della scena, ricordando che questo mistero si rivela solo a chi si avvicina con cuore puro e sa andare oltre le apparenze."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "la-vita",
+      "heading": "La Vita: la sorgente che zampilla",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "id": "b-vita-01",
+          "paragraph": {
+            "id": "p-vita-01",
+            "runs": [
+              {
+                "text": "Proprio nei pressi della grotta nasce una sorgente d’acqua limpida che si trasforma in un piccolo ruscello e scorre verso i villaggi."
+              }
+            ]
+          }
+        },
+        {
+          "type": "paragraph",
+          "id": "b-vita-02",
+          "paragraph": {
+            "id": "p-vita-02",
+            "runs": [
+              {
+                "text": "È il simbolo dell’acqua viva: la sua presenza trasforma il paesaggio arido, facendo germogliare la natura, le piante e dissetando gli animali e le persone che popolano il presepe."
+              }
+            ]
+          }
+        },
+        {
+          "type": "paragraph",
+          "id": "b-vita-03",
+          "paragraph": {
+            "id": "p-vita-03",
+            "runs": [
+              {
+                "text": "Gesù è la vita eterna che già inizia nel presente; la sua nascita segna l’inizio di una creazione nuova."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "un-vangelo-vissuto",
+      "heading": "Un Vangelo vissuto: il significato per la nostra vita oggi",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "id": "b-vangelo-01",
+          "paragraph": {
+            "id": "p-vangelo-01",
+            "runs": [
+              {
+                "text": "Così concepito, il presepe diventa un’esperienza spirituale: chi lo osserva non è un semplice spettatore, ma un pellegrino chiamato a riconoscere in Gesù il cammino da seguire, la verità da accogliere e la vita da ricevere."
+              }
+            ]
+          }
+        },
+        {
+          "type": "paragraph",
+          "id": "b-vangelo-02",
+          "paragraph": {
+            "id": "p-vangelo-02",
+            "runs": [
+              {
+                "text": "Come ricordava Papa Francesco, il presepe è un \"Vangelo vissuto\" che ci invita a lasciarci trasformare dall’incontro con Cristo."
+              }
+            ]
+          }
+        },
+        {
+          "type": "paragraph",
+          "id": "b-vangelo-03",
+          "paragraph": {
+            "id": "p-vangelo-03",
+            "runs": [
+              {
+                "text": "Nasce allora una domanda che tocca ciascuno di noi: nel quotidiano del giorno d'oggi, è davvero possibile mettere in pratica queste tre parole?"
+              }
+            ]
+          }
+        },
+        {
+          "type": "paragraph",
+          "id": "b-vangelo-04",
+          "paragraph": {
+            "id": "p-vangelo-04",
+            "runs": [
+              {
+                "text": "Questo presepe vuole essere una finestra sul mondo contemporaneo illuminata dalla Parola di Dio, parlando delle tue giornate, delle tue fatiche e delle tue speranze."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mettere-in-pratica-la-via",
+      "heading": "1. Mettere in pratica la Via",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "id": "b-pratica-via-01",
+          "paragraph": {
+            "id": "p-pratica-via-01",
+            "runs": [
+              {
+                "text": "Gesù è il cammino che conduce al Padre: la fede è un pellegrinaggio, non un possesso."
+              }
+            ]
+          }
+        },
+        {
+          "type": "paragraph",
+          "id": "b-pratica-via-02",
+          "paragraph": {
+            "id": "p-pratica-via-02",
+            "runs": [
+              {
+                "text": "Nella vita di tutti i giorni, scegliere la Via significa decidere dove camminare e come relazionarsi con gli altri in un mondo spesso dominato dall’individualismo."
+              }
+            ]
+          }
+        },
+        {
+          "type": "paragraph",
+          "id": "b-pratica-via-03",
+          "paragraph": {
+            "id": "p-pratica-via-03",
+            "runs": [
+              {
+                "text": "Significa costruire ponti anziché alzare muri: non isolarsi nello smartphone o nel proprio tornaconto personale, ma accorgersi di chi ci cammina accanto."
+              }
+            ]
+          }
+        },
+        {
+          "type": "paragraph",
+          "id": "b-pratica-via-04",
+          "paragraph": {
+            "id": "p-pratica-via-04",
+            "runs": [
+              {
+                "text": "Vuol dire accogliere chi è diverso, tendere la mano a un collega in difficoltà, dedicarsi al volontariato o, semplicemente, offrire ascolto a un familiare anziano o a un amico solo, spezzando la catena dell’indifferenza."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mettere-in-pratica-la-verita",
+      "heading": "2. Mettere in pratica la Verità",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "id": "b-pratica-verita-01",
+          "paragraph": {
+            "id": "p-pratica-verita-01",
+            "runs": [
+              {
+                "text": "Gesù è la Parola fatta carne: la verità non è un’idea astratta, ma una Persona."
+              }
+            ]
+          }
+        },
+        {
+          "type": "paragraph",
+          "id": "b-pratica-verita-02",
+          "paragraph": {
+            "id": "p-pratica-verita-02",
+            "runs": [
+              {
+                "text": "Cercare la Verità oggi significa riscoprire l’essenziale in una società bombardata da false notizie e dall’attaccamento ossessivo ai beni materiali."
+              }
+            ]
+          }
+        },
+        {
+          "type": "paragraph",
+          "id": "b-pratica-verita-03",
+          "paragraph": {
+            "id": "p-pratica-verita-03",
+            "runs": [
+              {
+                "text": "Nell’esperienza quotidiana, questo si traduce in scelte di autenticità e sobrietà: trovare il coraggio di dire di no al consumismo sfrenato, essere onesti sul posto di lavoro anche quando sarebbe più comodo fare i furbi, rifiutare le maschere dell’apparenza sui social network e difendere la giustizia, anche a costo di restare soli."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mettere-in-pratica-la-vita",
+      "heading": "3. Mettere in pratica la Vita",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "id": "b-pratica-vita-01",
+          "paragraph": {
+            "id": "p-pratica-vita-01",
+            "runs": [
+              {
+                "text": "Scegliere la Vita significa custodire, proteggere e far fiorire l’esistenza in un’epoca segnata da notizie di guerra, violenza e degrado ambientale."
+              }
+            ]
+          }
+        },
+        {
+          "type": "paragraph",
+          "id": "b-pratica-vita-02",
+          "paragraph": {
+            "id": "p-pratica-vita-02",
+            "runs": [
+              {
+                "text": "Significa diventare operatori di pace e custodi del creato. Lo facciamo ogni volta che rifiutiamo parole di odio, rabbia e divisione nei discorsi quotidiani, preferendo il perdono e la riconciliazione nei conflitti in famiglia o sul lavoro."
+              }
+            ]
+          }
+        },
+        {
+          "type": "paragraph",
+          "id": "b-pratica-vita-03",
+          "paragraph": {
+            "id": "p-pratica-vita-03",
+            "runs": [
+              {
+                "text": "Lo facciamo anche rispettando la casa comune attraverso piccoli gesti concreti – evitare gli sprechi d’acqua e di cibo, ridurre i rifiuti – difendendo la vita in ogni sua forma e curando le ferite della terra."
+              }
+            ]
+          }
+        },
+        {
+          "type": "paragraph",
+          "id": "b-pratica-vita-04",
+          "paragraph": {
+            "id": "p-pratica-vita-04",
+            "runs": [
+              {
+                "text": "Gesù nasce a Betlemme, ma desidera continuare a nascere nei nostri gesti, nelle nostre scelte e nelle nostre relazioni."
+              }
+            ]
+          }
+        },
+        {
+          "type": "paragraph",
+          "id": "b-pratica-vita-05",
+          "paragraph": {
+            "id": "p-pratica-vita-05",
+            "runs": [
+              {
+                "text": "Ogni volta che accogliamo uno straniero, costruiamo la pace, condividiamo il pane, ci prendiamo cura di chi soffre o scegliamo il dialogo al posto dell’odio, il Natale diventa presente nella nostra vita."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
